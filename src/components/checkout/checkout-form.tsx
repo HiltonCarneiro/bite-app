@@ -13,7 +13,7 @@ import { createOrderSnapshot } from "@/domain/order";
 import { formatCurrency } from "@/lib/format";
 import { useCartStore } from "@/store/cart-store";
 import { useOrderStore } from "@/store/order-store";
-import type { CheckoutData, PaymentMethod } from "@/types";
+import type { CartItem, CheckoutData, PaymentMethod } from "@/types";
 import { ShoppingCart } from "lucide-react";
 
 const checkoutSchema = z.object({
@@ -28,6 +28,38 @@ const paymentOptions: { value: PaymentMethod; label: string; description: string
   { value: "card-at-counter", label: "Cartão no balcão", description: "Pagamento com cartão no momento da retirada." },
   { value: "cash", label: "Dinheiro", description: "Pagamento em dinheiro no momento da retirada." },
 ];
+
+function CheckoutItem({ item }: { item: CartItem }) {
+  const optionGroups = new Map<string, { name: string; choices: string[] }>();
+
+  for (const option of item.selectedOptions) {
+    const group = optionGroups.get(option.groupId);
+    if (group) {
+      group.choices.push(option.optionName);
+    } else {
+      optionGroups.set(option.groupId, { name: option.groupName, choices: [option.optionName] });
+    }
+  }
+
+  return (
+    <li className="grid gap-2 border-b border-[#ded6d0] pb-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h3 className="m-0 text-base font-semibold">{item.quantity} × {item.menuItemName}</h3>
+        <strong className="shrink-0">{formatCurrency(item.unitPrice * item.quantity)}</strong>
+      </div>
+      {optionGroups.size > 0 && (
+        <dl className="m-0 grid gap-1 border-l-2 border-[#ded6d0] pl-3 text-sm text-[#5f5a57]">
+          {Array.from(optionGroups, ([id, group]) => (
+            <div key={id}>
+              <dt className="font-semibold">{group.name}</dt>
+              <dd className="m-0">{group.choices.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </li>
+  );
+}
 
 export function CheckoutForm() {
   const router = useRouter();
@@ -59,7 +91,7 @@ export function CheckoutForm() {
           <div>
             <label className="field-label" htmlFor="customer-name">Nome para retirada (obrigatório)</label>
             <input className="field-input" id="customer-name" autoComplete="name" aria-invalid={!!errors.customerName} aria-describedby={errors.customerName ? "customer-name-error" : "customer-name-hint"} {...register("customerName")} />
-            <p id="customer-name-hint" className="field-hint m-0 mt-1">Este nome será usado para identificar o pedido no balcão.</p>
+            <p id="customer-name-hint" className="field-hint m-0 mt-1">Este nome identifica o pedido simulado salvo no navegador.</p>
             {errors.customerName && <p id="customer-name-error" className="error-message m-0 mt-1" role="alert"><AlertCircle aria-hidden="true" size={18} />{errors.customerName.message}</p>}
           </div>
           <input type="hidden" value="pickup" {...register("fulfillmentMethod")} />
@@ -91,14 +123,14 @@ export function CheckoutForm() {
       <aside className="card grid gap-4 p-5 lg:sticky lg:top-28" aria-labelledby="checkout-summary-title">
         <h2 id="checkout-summary-title" className="m-0 text-xl font-semibold">Resumo do pedido</h2>
         <ul className="m-0 grid list-none gap-3 p-0">
-          {items.map((item) => <li key={item.id} className="flex justify-between gap-3 border-b border-[#ded6d0] pb-3"><span>{item.quantity} × {item.menuItemName}</span><strong>{formatCurrency(item.unitPrice * item.quantity)}</strong></li>)}
+          {items.map((item) => <CheckoutItem key={item.id} item={item} />)}
         </ul>
         <dl className="m-0 grid gap-2">
           <div className="flex justify-between gap-4"><dt>Subtotal dos itens</dt><dd className="m-0 font-semibold">{formatCurrency(subtotal)}</dd></div>
           <div className="flex justify-between gap-4"><dt>Taxa de retirada</dt><dd className="m-0 font-semibold">{formatCurrency(0)}</dd></div>
           <div className="flex justify-between gap-4 border-t border-[#ded6d0] pt-3 text-lg"><dt>Total</dt><dd className="m-0 font-bold">{formatCurrency(subtotal)}</dd></div>
         </dl>
-        <p className="m-0 text-sm text-[#5f5a57]">Este é um pedido único. Nenhuma assinatura ou cobrança recorrente será criada.</p>
+        <p className="m-0 text-sm text-[#5f5a57]">Confira as escolhas acima. O pedido será simulado, sem cobrança. Nenhuma assinatura ou cobrança recorrente será criada.</p>
         <p className="m-0 flex items-start gap-2 text-sm text-[#5f5a57]"><LockKeyhole aria-hidden="true" className="shrink-0" size={20} />Nenhum dado financeiro real será solicitado ou armazenado.</p>
         <button className="button-primary w-full" type="submit" disabled={isSubmitting}>{isSubmitting ? "Confirmando…" : "Confirmar pedido"}</button>
         <Link className="button-secondary w-full" href="/carrinho">Voltar ao carrinho</Link>

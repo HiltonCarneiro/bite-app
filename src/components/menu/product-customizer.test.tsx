@@ -23,7 +23,9 @@ describe("ProductCustomizer", () => {
     const submit = screen.getByRole("button", { name: "Adicionar ao carrinho" });
     expect(submit).toBeDisabled();
     expect(screen.getAllByText("Escolha 1 opção.", { exact: true }).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText("Selecione uma opção: Escolha o pão.")).toBeInTheDocument();
+    const guidance = screen.getByText("Selecione uma opção: Escolha o pão.");
+    expect(guidance).not.toHaveClass("error-message");
+    expect(screen.getByRole("group", { name: /Escolha o pão/ })).toHaveAccessibleDescription(/Selecione uma opção/);
     await user.click(screen.getByRole("radio", { name: /Brioche/ }));
     expect(submit).toBeDisabled();
     await user.click(screen.getByRole("radio", { name: /Ao ponto/ }));

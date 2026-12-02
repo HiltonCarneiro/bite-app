@@ -28,8 +28,12 @@ interface ProductCustomizerReadyProps {
   editingItem?: CartItem;
 }
 
+function getMinimumSelections(group: CustomizationGroup) {
+  return group.minSelections ?? (group.required ? 1 : 0);
+}
+
 function getSelectionInstruction(group: CustomizationGroup) {
-  const minimum = group.minSelections ?? (group.required ? 1 : 0);
+  const minimum = getMinimumSelections(group);
   const maximum = group.maxSelections ?? (group.selectionMode === "single" ? 1 : undefined);
 
   if (group.selectionMode === "single") return group.required ? "Escolha 1 opção" : "Escolha até 1 opção";
@@ -102,10 +106,13 @@ function ProductCustomizerReady({ item, editId, editingItem }: ProductCustomizer
       {item.customizationGroups.map((group) => {
         const selectedIds = selections[group.id] ?? [];
         const instructionId = `${group.id}-instruction`;
-        const errorId = `${group.id}-error`;
+        const feedbackId = `${group.id}-feedback`;
+        const feedback = validation.errors[group.id];
+        const awaitingSelection = selectedIds.length < getMinimumSelections(group)
+          && selectedIds.every((id) => group.options.some((option) => option.id === id && option.available));
         const maximumReached = group.selectionMode === "multiple" && !!group.maxSelections && selectedIds.length >= group.maxSelections;
         return (
-          <fieldset key={group.id} className="m-0 grid gap-3 rounded-2xl border border-[#c8bdb5] bg-white p-4" aria-describedby={`${instructionId}${validation.errors[group.id] ? ` ${errorId}` : ""}`}>
+          <fieldset key={group.id} className="m-0 grid gap-3 rounded-2xl border border-[#c8bdb5] bg-white p-4" aria-describedby={`${instructionId}${feedback ? ` ${feedbackId}` : ""}`}>
             <legend className="px-2 text-lg font-semibold">{group.name} {group.required ? <span className="text-sm font-normal">(obrigatório)</span> : <span className="text-sm font-normal">(opcional)</span>}</legend>
             <p id={instructionId} className="m-0 text-sm text-[#5f5a57]"><strong className="text-[#2e1f17]">{getSelectionInstruction(group)}.</strong> {group.description}</p>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -147,7 +154,12 @@ function ProductCustomizerReady({ item, editId, editingItem }: ProductCustomizer
                 Limpar esta escolha
               </button>
             )}
-            {validation.errors[group.id] && <p id={errorId} className="error-message m-0"><AlertCircle aria-hidden="true" size={18} />{validation.errors[group.id]}</p>}
+            {feedback && (
+              <p id={feedbackId} className={awaitingSelection ? "m-0 text-sm text-[#5f5a57]" : "error-message m-0"}>
+                {!awaitingSelection && <AlertCircle aria-hidden="true" size={18} />}
+                {feedback}
+              </p>
+            )}
           </fieldset>
         );
       })}

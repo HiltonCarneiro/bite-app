@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, vi } from "vitest";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
@@ -35,6 +35,24 @@ describe("CheckoutForm", () => {
     expect(screen.getByText("Taxa de retirada")).toBeInTheDocument();
     expect(screen.getByText("R$ 0,00", { exact: true })).toBeInTheDocument();
     expect(screen.getByText(/Nenhuma assinatura ou cobrança recorrente/)).toBeInTheDocument();
+  });
+
+  it("agrupa as escolhas feitas por item sem acrescentar opções ou alterar o total", () => {
+    const product = menuItems.find((item) => item.id === "hamburguer-classico")!;
+    useCartStore.setState({ items: [createCartItem(product, {
+      "hamburguer-classico-bread": ["hamburguer-classico-bread-brioche"],
+      "hamburguer-classico-doneness": ["hamburguer-classico-doneness-medium"],
+      "hamburguer-classico-remove": ["hamburguer-classico-no-tomato"],
+    }, 2, "item-revisao")] });
+    render(<CheckoutForm />);
+    const summary = within(screen.getByRole("complementary", { name: "Resumo do pedido" }));
+    const row = within(summary.getByRole("listitem"));
+    expect(row.getByRole("heading", { name: "2 × Hambúrguer Clássico" })).toBeInTheDocument();
+    expect(row.getByText("Brioche")).toBeInTheDocument();
+    expect(row.getByText("Ao ponto")).toBeInTheDocument();
+    expect(row.getByText("Sem tomate")).toBeInTheDocument();
+    expect(row.queryByText("Queijo extra")).not.toBeInTheDocument();
+    expect(summary.getByText("Total").parentElement).toHaveTextContent(/55,80/);
   });
 
   it("cria o pedido e limpa o carrinho após dados válidos", async () => {
