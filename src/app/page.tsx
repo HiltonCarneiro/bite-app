@@ -85,6 +85,18 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+      <section className="container-page" aria-labelledby="evolution-title">
+        <div className="grid items-center gap-4 rounded-2xl border border-[#e4bc97] bg-[#fff0df] p-5 sm:p-7 lg:grid-cols-[1fr_auto]">
+          <div className="grid gap-1">
+            <p className="ux-eyebrow m-0">Projeto acadêmico — Interface com o Usuário</p>
+            <h2 id="evolution-title" className="m-0 text-2xl font-bold">Conheça a evolução do Bite</h2>
+            <p className="m-0 max-w-2xl">Compare a versão original com a atual e descubra como as intervenções comportamentais transformaram a experiência do usuário.</p>
+          </div>
+          <Link className="button-primary w-fit scroll-mb-24" href="/evolucao-ux">
+            Ver evolução do Bite <ArrowRight aria-hidden="true" size={20} />
+          </Link>
+        </div>
+      </section>
     </>
   );
 }
