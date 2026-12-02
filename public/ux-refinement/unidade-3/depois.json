@@ -1,0 +1,132 @@
+{
+  "menu": {
+    "celular": {
+      "path": "/ux-refinement/unidade-3/menu-celular-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/cardapio",
+      "state": "Cardápio sem filtro ou pesquisa, carrinho vazio",
+      "capturedAt": "2026-12-02T15:14:09.645Z",
+      "sha256": "4cfc46e178c5caf7eee80fbe6f1fd0341d7c1ffe59f23da43db563eb82711ac7"
+    },
+    "desktop": {
+      "path": "/ux-refinement/unidade-3/menu-desktop-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "/cardapio",
+      "state": "Cardápio sem filtro ou pesquisa, carrinho vazio",
+      "capturedAt": "2026-12-02T15:14:14.082Z",
+      "sha256": "47e5abc3db3edd445ac2e36f60c13de44f42bb994077fb058c3188d90bac4454"
+    }
+  },
+  "produto": {
+    "celular": {
+      "path": "/ux-refinement/unidade-3/produto-celular-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/produto/hamburguer-classico",
+      "state": "Hambúrguer Clássico, nenhuma personalização selecionada",
+      "capturedAt": "2026-12-02T15:14:10.444Z",
+      "sha256": "e3fd251cacb1fc5c855cff2f079c4823c0e843c3c3647fdb5c2d663c2a58e108"
+    },
+    "desktop": {
+      "path": "/ux-refinement/unidade-3/produto-desktop-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "/produto/hamburguer-classico",
+      "state": "Hambúrguer Clássico, nenhuma personalização selecionada",
+      "capturedAt": "2026-12-02T15:14:14.894Z",
+      "sha256": "cd21d74169c39bd5da903f213dbb9fa2377c6c14ab726b676090feb1d4920de9"
+    }
+  },
+  "carrinho": {
+    "celular": {
+      "path": "/ux-refinement/unidade-3/carrinho-celular-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/carrinho",
+      "state": "2 Hambúrgueres Clássicos com Brioche, Ao ponto e Queijo extra",
+      "capturedAt": "2026-12-02T15:14:11.365Z",
+      "sha256": "ab1f3ed4f3b4b78b16029fed9020d2fafd70234d9ad0f8f48e7e2f3d8411c4b3"
+    },
+    "desktop": {
+      "path": "/ux-refinement/unidade-3/carrinho-desktop-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "/carrinho",
+      "state": "2 Hambúrgueres Clássicos com Brioche, Ao ponto e Queijo extra",
+      "capturedAt": "2026-12-02T15:14:15.465Z",
+      "sha256": "9b3c09dbd91fc5b02b1499314c8fd55896998e5b5f8e4deb89a3792f389496dc"
+    }
+  },
+  "revisao": {
+    "celular": {
+      "path": "/ux-refinement/unidade-3/revisao-celular-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/checkout",
+      "state": "2 Hambúrgueres Clássicos com Brioche, Ao ponto e Queijo extra, formulário sem preencher",
+      "capturedAt": "2026-12-02T15:14:12.394Z",
+      "sha256": "bc1baa2f6776599a144aac34c2bbfab8612caa4cf8f9297a853601ec2a460d29"
+    },
+    "desktop": {
+      "path": "/ux-refinement/unidade-3/revisao-desktop-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "/checkout",
+      "state": "2 Hambúrgueres Clássicos com Brioche, Ao ponto e Queijo extra, formulário sem preencher",
+      "capturedAt": "2026-12-02T15:14:16.924Z",
+      "sha256": "1f26ab2ee6da3be7ed8714e5aef9ca561ed45defcd6e26b5243a6d3b479d4e93"
+    }
+  },
+  "confirmacao": {
+    "celular": {
+      "path": "/ux-refinement/unidade-3/confirmacao-celular-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/pedido/00000000-0000-4000-8000-000000123abc/confirmado",
+      "state": "2 Hambúrgueres Clássicos com Brioche, Ao ponto e Queijo extra, PIX simulado, nome fictício",
+      "capturedAt": "2026-12-02T15:14:12.814Z",
+      "sha256": "481dcda7f391518dd863f4c5385e7a7942a0fe340587cfb60bd54ae08fe4d5d5"
+    },
+    "desktop": {
+      "path": "/ux-refinement/unidade-3/confirmacao-desktop-depois.webp",
+      "revision": "a7d74d611134acadc1bf4ba0bd3940cd7bc9152e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "/pedido/00000000-0000-4000-8000-000000123abc/confirmado",
+      "state": "2 Hambúrgueres Clássicos com Brioche, Ao ponto e Queijo extra, PIX simulado, nome fictício",
+      "capturedAt": "2026-12-02T15:14:17.433Z",
+      "sha256": "fefa0ca6bf3555929f024d44b4619ebf75ea8b15cfdd4dfa1a4198572d0fbcf7"
+    }
+  }
+}

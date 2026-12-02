@@ -63,6 +63,8 @@ O refinamento visual de novembro de 2026 detalha 17 práticas de UX, com índice
 
 Todos os produtos têm cartão de composição. As receitas e as personalizações são ilustrativas, com alergênicos explicitamente não confirmados; refrigerante informa a lacuna de marca e sabor. A receita base e as opções são descritas separadamente e não constituem garantia de segurança para alérgicos.
 
+A [Unidade 3](https://bite-app-gamma.vercel.app/academico/refinamento#unidade-3) documenta a orientação das escolhas, a revisão das personalizações antes de confirmar e os limites da simulação. O [relatório da Unidade 3](docs/unidade-3/README.md) reúne a planilha, a proveniência das capturas e os resultados dos testes.
+
 ## Acessibilidade
 
 O projeto aplica os nove critérios definidos em `identidadevisual.md`:

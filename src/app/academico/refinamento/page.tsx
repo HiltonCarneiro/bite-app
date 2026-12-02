@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, FlaskConical, ShieldCheck } from "lucide-react";
+import { UnitThree } from "@/components/academic/unit-three";
 import { EvidenceComparison } from "@/components/academic/evidence-comparison";
 import { evidenceScenes, unappliedRefinements, uxCaseStudies } from "@/data/ux-case-studies";
 
@@ -25,7 +26,10 @@ export default function AcademicRefinementPage() {
           <p className="m-0 flex items-center gap-2 text-sm font-semibold"><BookOpen aria-hidden="true" size={20} />Interface com o Usuário · 2026.2</p>
           <h1 className="m-0 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">Refinamento responsável de UX</h1>
           <p className="m-0 max-w-2xl text-lg">As escolhas de design do Bite, vistas de perto. Compare a interface, entenda cada decisão e conheça os limites das evidências.</p>
-          <a className="button-primary w-fit" href="#estudos">Explorar os estudos <ArrowRight aria-hidden="true" size={20} /></a>
+          <nav className="flex flex-wrap gap-3" aria-label="Unidades de refinamento">
+            <a className="button-secondary" href="#estudos">Unidades 1 e 2</a>
+            <a className="button-secondary" href="#unidade-3">Unidade 3</a>
+          </nav>
         </div>
         <dl className="ux-stats">
           <div><dt>casos documentados</dt><dd>{uxCaseStudies.length}</dd></div>
@@ -93,6 +97,7 @@ export default function AcademicRefinementPage() {
         <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">{unappliedRefinements.map((item) => <li key={item.id} className="card p-5"><h3 className="m-0 text-lg font-semibold">{item.id} · {item.title}</h3><p className="mb-0 mt-2 text-sm">{item.decision}</p><p className="mb-0 mt-2 text-sm font-semibold text-[#5f5a57]">Não implementado</p></li>)}</ul>
         <aside className="card p-5"><h3 className="m-0 text-xl font-semibold">Facebook Misinformation · pendente de fonte</h3><p className="mb-0 mt-2">Na consulta de 10/11/2026, a página pública expôs cadastro e preview. Sem acesso aos slides, nenhum insight foi atribuído ao caso e nenhuma comparação foi inventada.</p><a className="mt-2 inline-flex min-h-11 items-center rounded-lg font-semibold underline" href="https://growth.design/case-studies/facebook-misinformation">Consultar estudo original · Growth.Design</a></aside>
       </section>
+      <UnitThree />
       <section className="card grid gap-4 p-6 sm:p-8" aria-labelledby="evaluation-title">
         <FlaskConical aria-hidden="true" className="text-[#8f3800]" size={32} /><h2 id="evaluation-title" className="ux-section-title">Próximo passo: avaliar com pessoas</h2>
         <p className="m-0">A implementação organiza custos, consentimento e limites informacionais. Ainda não houve avaliação empírica. Uma comparação futura deve alternar a ordem das versões, manter catálogo, tarefa e dispositivo equivalentes e obter consentimento dos participantes.</p>
