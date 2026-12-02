@@ -68,6 +68,7 @@ test("amplia com teclado, fecha com Escape e restaura o foco", async ({ page }) 
 test("mantém a ordem das capturas e a leitura em diferentes larguras e ampliações", async ({ page }) => {
   await page.goto("/evolucao-ux");
   const primeiro = page.locator("article").first();
+  await expect(primeiro.getByRole("heading", { name: "Composição ilustrativa e alergênicos" })).toBeVisible();
   for (const width of [320, 375, 430, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
