@@ -34,8 +34,22 @@ const captions = {
 type Scene = keyof typeof captions;
 type Decision = (typeof audit.cards)[number];
 
+const growthStudies = Object.entries(audit.sources).map(([key, source]) => ({
+  key,
+  ...source,
+  items: audit.growth.filter((item) => item.source === key),
+}));
+
 function UnitEvidence({ scene }: { scene: Scene }) {
   const caption = captions[scene];
+  const references = [
+    { source: "Carta do baralho", items: audit.cards },
+    ...growthStudies.map(({ title, items }) => ({ source: `Growth.Design · ${title}`, items })),
+  ].flatMap(({ source, items }) =>
+    items
+      .filter((item) => item.scene === scene && item.status !== "Não implementado")
+      .map((item) => ({ ...item, source })),
+  );
   const comparison = scene !== "menu" && scene !== "carrinho";
   const phases = comparison ? (["antes", "depois"] as const) : (["depois"] as const);
 
@@ -43,6 +57,22 @@ function UnitEvidence({ scene }: { scene: Scene }) {
     <section id={`u3-evidencia-${scene}`} className="card grid gap-3 p-4 scroll-mt-28" aria-labelledby={`u3-evidence-title-${scene}`}>
       <h4 id={`u3-evidence-title-${scene}`} className="m-0 text-lg font-semibold">{caption.title}</h4>
       {!comparison && <p className="m-0 text-sm">Registro de uma prática que já existia na linha de base.</p>}
+      <div className="grid gap-2 rounded-xl bg-[#f7f4ee] p-3 sm:p-4">
+        <h5 className="m-0 text-base font-semibold">Referências e justificativas</h5>
+        <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2 xl:grid-cols-3">
+          {references.map((item) => (
+            <li key={item.id} className="min-w-0 rounded-xl border border-[#c8bdb5] bg-white p-3 text-sm">
+              <p className="m-0 text-[#5f5a57]">{item.source} · {item.reference}</p>
+              <a className="inline-flex min-h-11 items-center rounded-lg font-semibold underline" href={`#${item.id}`}>
+                {item.id} · {item.title}
+              </a>
+              <p className="m-0 font-semibold">{item.status}</p>
+              <p className="mb-0 mt-1">{item.decision}</p>
+              <p className="mb-0 mt-2 text-[#5f5a57]">{item.reason}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
       {(["celular", "desktop"] as const).map((device) => {
         const { width, height } = after[scene][device].viewport;
         return (
@@ -120,11 +150,11 @@ export function UnitThree() {
         <p className="m-0 text-sm text-[#5f5a57]">Fonte: dez cartas do arquivo “cartas unid 3.zip”, com a categoria e o número impressos.</p>
         <DecisionList items={audit.cards} />
       </div>
-      {Object.entries(audit.sources).map(([key, source]) => (
-        <div className="section-stack" key={key}>
+      {growthStudies.map((source) => (
+        <div className="section-stack" key={source.key}>
           <h3 className="m-0 text-xl font-bold">Growth.Design · {source.title}</h3>
-          <a className="inline-flex min-h-11 w-fit items-center rounded-lg font-semibold underline" href={source.url}>Ler estudo original sobre {key === "linkedin" ? "LinkedIn" : "Blinkist"}</a>
-          <DecisionList items={audit.growth.filter((item) => item.source === key)} />
+          <a className="inline-flex min-h-11 w-fit items-center rounded-lg font-semibold underline" href={source.url}>Ler estudo original sobre {source.key === "linkedin" ? "LinkedIn" : "Blinkist"}</a>
+          <DecisionList items={source.items} />
         </div>
       ))}
       <div className="section-stack">

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { comparacoes, versoes } from "../src/data/evolucao-ux";
+import { comparacoes, obterReferenciaAcademica, versoes } from "../src/data/evolucao-ux";
 import manifesto from "../public/images/evolucao-ux/manifesto.json";
 
 test("leva da última seção do início ao comparativo e de volta", async ({ page }) => {
@@ -30,8 +30,14 @@ test("abre diretamente, mantém as referências após recarregar e serve todas a
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Evolução da experiência do usuário");
   for (const { titulo } of Object.values(versoes)) await expect(page.getByText(titulo, { exact: true })).toBeVisible();
   await expect(page.locator("article[id]")).toHaveCount(comparacoes.length);
-  for (const { id, titulo } of comparacoes) {
-    await expect(page.locator(`#${id}`).getByRole("heading", { name: titulo, exact: true })).toBeVisible();
+  for (const { id, titulo, cartas, referencias } of comparacoes) {
+    const artigo = page.locator(`#${id}`);
+    await expect(artigo.getByRole("heading", { name: titulo, exact: true })).toBeVisible();
+    const referenciasExibidas = artigo.getByRole("region", { name: `Referências e justificativas ${titulo}` });
+    for (const codigo of [...cartas.map((carta) => carta.id), ...referencias.flatMap((caso) => caso.insights)]) {
+      const registro = obterReferenciaAcademica(codigo);
+      await expect(referenciasExibidas.getByRole("link", { name: `${codigo} · ${registro.titulo}` })).toHaveAttribute("href", registro.destino);
+    }
   }
   await page.locator("article details").evaluateAll((elementos) => {
     elementos.forEach((elemento) => { (elemento as HTMLDetailsElement).open = true; });
@@ -48,6 +54,11 @@ test("abre diretamente, mantém as referências após recarregar e serve todas a
   expect(resposta.ok()).toBeTruthy();
   expect(await resposta.json()).toEqual(manifesto);
   expect(erros).toEqual([]);
+  const carta = page.getByRole("link", { name: "U3-V01 · Efeito de Blocamento" });
+  await carta.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/academico\/refinamento#U3-V01$/);
+  await expect(page.locator("#U3-V01").getByRole("heading", { name: "Efeito de Blocamento" })).toBeVisible();
 });
 
 test("amplia com teclado, fecha com Escape e restaura o foco", async ({ page }) => {

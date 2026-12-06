@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft } from "lucide-react";
 import { CapturaEvolucao, type Captura } from "@/components/academic/captura-evolucao";
-import { casos, comparacoes, repositorio, versoes, type Comparacao } from "@/data/evolucao-ux";
+import { casos, comparacoes, obterReferenciaAcademica, repositorio, versoes, type Comparacao } from "@/data/evolucao-ux";
 import manifesto from "../../../public/images/evolucao-ux/manifesto.json";
 
 export const metadata: Metadata = {
@@ -14,6 +14,48 @@ const capturas: Record<string, { antes: Captura; depois: Captura }> = manifesto.
 const link = "inline-flex min-h-11 items-center break-words font-semibold text-[#8f3800] underline underline-offset-4";
 const destaque = "w-fit rounded-xl bg-[#fff0df] px-3 py-1 text-sm font-semibold text-[#8f3800]";
 
+function LinkReferenciaAcademica({ id }: { id: string }) {
+  const { titulo, destino } = obterReferenciaAcademica(id);
+  return <Link className={link} href={destino}>{id} · {titulo}</Link>;
+}
+
+function ReferenciasComparacao({ item }: { item: Comparacao }) {
+  return (
+    <section className="grid min-w-0 gap-3 rounded-xl bg-[#f7f4ee] p-4" aria-labelledby={`${item.id}-referencias ${item.id}-titulo`}>
+      <h4 className="m-0 text-lg font-semibold" id={`${item.id}-referencias`}>Referências e justificativas</h4>
+      <div className="grid min-w-0 gap-5 md:grid-cols-2">
+        <div>
+          <h5 className="m-0 font-semibold">Cartas de vieses</h5>
+          <ul className="m-0 grid list-none gap-2 p-0 text-sm">
+            {item.cartas.map(({ id, aplicacao }) => (
+              <li key={id}>
+                <LinkReferenciaAcademica id={id} />
+                <p className="m-0">{aplicacao}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {item.referencias.length > 0 && (
+          <div>
+            <h5 className="m-0 font-semibold">Casos da Growth.Design</h5>
+            <ul className="m-0 grid list-none gap-3 p-0 text-sm">
+              {item.referencias.map(({ caso, insights, adaptacao }) => (
+                <li key={caso}>
+                  <a className={link} href={casos[caso].url}>{casos[caso].nome}</a>
+                  <p className="m-0">{adaptacao}</p>
+                  <ul className="m-0 list-none p-0">
+                    {insights.map((id) => <li key={id}><LinkReferenciaAcademica id={id} /></li>)}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function SecaoComparativa({ item }: { item: Comparacao }) {
   return (
     <article id={item.id} aria-labelledby={`${item.id}-titulo`} className="card grid min-w-0 scroll-mt-24 gap-6 p-4 sm:p-7">
@@ -22,6 +64,7 @@ function SecaoComparativa({ item }: { item: Comparacao }) {
         <h3 className="ux-section-title" id={`${item.id}-titulo`}>{item.titulo}</h3>
         <p className="m-0 text-sm font-semibold text-[#5f5a57]">{item.tela}</p>
       </header>
+      <ReferenciasComparacao item={item} />
       {item.capturas.map(({ cena, legenda, antes, depois }, indice) => {
         const par = capturas[cena];
         const evidencia = (
@@ -47,7 +90,6 @@ function SecaoComparativa({ item }: { item: Comparacao }) {
         {[
           ["O que mudou?", item.mudanca],
           ["Por que mudou?", item.motivo],
-          ["Viés ou princípio comportamental aplicado", item.principios],
           ["Efeito esperado na experiência", item.efeito],
         ].map(([titulo, texto]) => (
           <div key={titulo} className="rounded-xl bg-[#f7f4ee] p-4">
@@ -55,18 +97,6 @@ function SecaoComparativa({ item }: { item: Comparacao }) {
             <dd className="m-0 mt-1 text-sm">{texto}</dd>
           </div>
         ))}
-        <div className="rounded-xl bg-[#f7f4ee] p-4 md:col-span-2">
-          <dt className="font-semibold">Caso do Growth.Design</dt>
-          <dd className="m-0 text-sm">
-            {item.referencias.length === 0 ? <p className="m-0 mt-1">Não se aplica.</p> : (
-              <ul className="m-0 grid list-none gap-2 p-0">
-                {item.referencias.map(({ caso, adaptacao }) => (
-                  <li key={caso}><a className={link} href={casos[caso].url}>{casos[caso].nome}</a><p className="m-0">{adaptacao}</p></li>
-                ))}
-              </ul>
-            )}
-          </dd>
-        </div>
       </dl>
       <details className="min-w-0 rounded-xl border border-[#ded6d0] px-3 open:pb-3">
         <summary className="min-h-11 cursor-pointer rounded-lg py-2.5 font-semibold">Rotas e evidências no código</summary>

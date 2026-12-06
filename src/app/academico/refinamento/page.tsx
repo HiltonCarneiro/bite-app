@@ -7,7 +7,7 @@ import { evidenceScenes, unappliedRefinements, uxCaseStudies } from "@/data/ux-c
 
 export const metadata: Metadata = {
   title: "Refinamento acadêmico de UX",
-  description: "Antes e depois do Bite: 17 estudos de decisões de UX, evidências históricas e hipóteses de avaliação, com a baseline neutra preservada.",
+  description: "Compare as versões do Bite e consulte as cartas e os estudos da Growth.Design que fundamentam as decisões de UX nas três unidades da disciplina.",
 };
 
 const journey = [
@@ -67,12 +67,21 @@ export default function AcademicRefinementPage() {
       </nav>
       <section id="estudos" className="section-stack scroll-mt-28" aria-labelledby="studies-title">
         <div><p className="ux-eyebrow">Antes, depois e por quê</p><h2 id="studies-title" className="ux-section-title">Estudos de caso</h2></div>
-        {uxCaseStudies.map((study, index) => <article id={`caso-${study.id}`} key={study.id} className="card ux-case scroll-mt-28" aria-labelledby={`title-${study.id}`}>
+        {uxCaseStudies.map((study) => <article id={`caso-${study.id}`} key={study.id} className="card ux-case scroll-mt-28" aria-labelledby={`title-${study.id}`}>
           <header className="ux-case-header">
-            <div><p className="ux-eyebrow">Caso {String(index + 1).padStart(2, "0")} · {study.source === "baralho" ? "Carta do baralho" : "Growth.Design · Amazon"} · {study.id}</p><h3 id={`title-${study.id}`} className="m-0 text-2xl font-bold sm:text-3xl">{study.title}</h3><p className="mb-0 mt-2 text-sm">{study.classification}</p></div>
+            <div><p className="ux-eyebrow">{study.source === "baralho" ? "Carta do baralho" : "Growth.Design · Amazon Purchase UX"} · {study.id}</p><h3 id={`title-${study.id}`} className="m-0 text-2xl font-bold sm:text-3xl">{study.title}</h3><p className="mb-0 mt-2 text-sm">{study.classification}</p></div>
             <span className="ux-status">{study.status === "Parcial" ? "Implementado parcialmente" : "Prática implementada"} · não avaliado</span>
           </header>
           <div className="grid gap-3 text-sm md:grid-cols-2"><p className="m-0"><strong>Etapa e decisão:</strong> {study.step}</p><p className="m-0 break-words"><strong>Local:</strong> {study.location}<br /><code>{evidenceScenes[study.scene].route}</code></p></div>
+          <section className="ux-note">
+            <h4>Referência e justificativa</h4>
+            <p>{study.rationale}</p>
+            {study.source === "amazon" && (
+              <a className="mt-1 inline-flex min-h-11 items-center rounded-lg text-sm font-semibold underline" href="https://growth.design/case-studies/amazon-purchase-ux">
+                Ler estudo original · Amazon Purchase UX
+              </a>
+            )}
+          </section>
           <EvidenceComparison scene={study.scene} caseId={study.id} />
           <div className="grid gap-4 md:grid-cols-2">
             <section className="ux-note"><h4>Antes</h4><p>{study.before}</p></section>
@@ -80,14 +89,13 @@ export default function AcademicRefinementPage() {
           </div>
           <section><h4 className="m-0 text-lg font-semibold">O que mudou ou foi preservado</h4><ul className="mb-0 mt-2 grid gap-1 pl-5 text-sm">{study.changes.map((change) => <li key={change}>{change}</li>)}</ul></section>
           <div className="grid gap-5 md:grid-cols-2">
-            <section className="ux-explanation"><h4>Por que esse conceito se relaciona</h4><p>{study.rationale}</p></section>
             <section className="ux-explanation"><h4>Efeito pretendido · hipótese</h4><p>{study.hypothesis}</p></section>
             <section className="ux-explanation"><h4>Autonomia e limites éticos</h4><p>{study.ethics}</p></section>
             <section className="ux-explanation"><h4>Como validar · proposta</h4><p>{study.validation}</p></section>
           </div>
           <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ded6d0] pt-4">
             <Link className="button-primary" href={evidenceScenes[study.scene].route}>Experimentar no Bite <ArrowRight aria-hidden="true" size={18} /></Link>
-            {study.source === "amazon" ? <a className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold underline" href="https://growth.design/case-studies/amazon-purchase-ux">Fonte: Growth.Design · Amazon Purchase UX</a> : <p className="m-0 max-w-lg text-sm text-[#5f5a57]">Referência: carta {study.id}, nomenclatura registrada no plano de rastreabilidade da disciplina. A cópia original do baralho não está versionada.</p>}
+            {study.source === "baralho" && <p className="m-0 max-w-lg text-sm text-[#5f5a57]">Carta {study.id} registrada no plano de rastreabilidade da disciplina. A cópia original do baralho não está versionada.</p>}
             <a className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold underline" href="#case-index-title">Voltar ao índice</a>
           </footer>
         </article>)}

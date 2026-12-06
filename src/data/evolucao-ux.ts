@@ -1,3 +1,17 @@
+import { uxCaseStudies } from "./ux-case-studies";
+import unidade3 from "./unidade-3.json";
+
+const registrosAcademicos = new Map([
+  ...uxCaseStudies.map(({ id, title }) => [id, { titulo: title, destino: `/academico/refinamento#caso-${id}` }] as const),
+  ...[...unidade3.cards, ...unidade3.growth].map(({ id, title }) => [id, { titulo: title, destino: `/academico/refinamento#${id}` }] as const),
+]);
+
+export function obterReferenciaAcademica(id: string) {
+  const registro = registrosAcademicos.get(id);
+  if (!registro) throw new Error(`Referência acadêmica desconhecida: ${id}`);
+  return registro;
+}
+
 export const repositorio = "https://github.com/HiltonCarneiro/bite-app";
 
 export const versoes = {
@@ -40,8 +54,8 @@ export interface Comparacao {
   capturas: ParDeCapturas[];
   mudanca: string;
   motivo: string;
-  principios: string;
-  referencias: { caso: keyof typeof casos; adaptacao: string }[];
+  cartas: { id: string; aplicacao: string }[];
+  referencias: { caso: keyof typeof casos; insights: string[]; adaptacao: string }[];
   efeito: string;
   passos?: string;
   codigo: { revisao: string; arquivo: string }[];
@@ -60,7 +74,9 @@ export const comparacoes: Comparacao[] = [
     }],
     mudanca: "A página original seguia da descrição para a personalização. O primeiro refinamento passou a explicitar a falta de dados. Depois, todos os 14 produtos receberam fichas ilustrativas ou lacunas específicas.",
     motivo: "Uma foto ou descrição curta podia induzir suposições sobre ingredientes. A ficha explicita a origem e o limite das informações.",
-    principios: "Viés de Confirmação (B10). O aviso de incerteza dá contexto para questionar uma suposição sobre a composição.",
+    cartas: [
+      { id: "B10", aplicacao: "A ficha explicita a incerteza para ajudar a questionar suposições sobre a composição." },
+    ],
     referencias: [],
     efeito: "Ajudar a distinguir o que é ilustrativo do que ainda precisaria ser confirmado.",
     codigo: [{ revisao: "ff48122", arquivo: "src/app/produto/[slug]/page.tsx" }, { revisao: "d842dfa", arquivo: "src/components/menu/product-information.tsx" }],
@@ -77,8 +93,11 @@ export const comparacoes: Comparacao[] = [
     ],
     mudanca: "O aviso de que nenhuma personalização vem marcada entrou no refinamento anterior. Na Unidade 3, as escolhas obrigatórias em aberto passaram a receber orientação com tratamento visual neutro.",
     motivo: "O destaque vermelho aparecia antes de qualquer tentativa. Era possível orientar o primeiro passo e ainda bloquear uma combinação incompleta.",
-    principios: "Viés da Negatividade (U3-V08), mitigado pela instrução neutra. Efeito Padrão (B06), tratado com consentimento explícito. A equivalência dos alvos, já presente na baseline, foi documentada pela Lei de Fitts (A04).",
-    referencias: [{ caso: "amazon", adaptacao: "A crítica à assinatura pré-selecionada e ao destaque desproporcional embasa a explicitação de escolhas desmarcadas e a preservação de alvos equivalentes." }],
+    cartas: [
+      { id: "U3-V08", aplicacao: "A Unidade 3 substituiu o alerta inicial em vermelho por uma instrução neutra e manteve a validação." },
+      { id: "B06", aplicacao: "O refinamento anterior tornou explícito que a escolha pertence ao usuário. As opções já começavam desmarcadas na Versão 0." },
+    ],
+    referencias: [{ caso: "amazon", insights: ["A01", "A04"], adaptacao: "A crítica à assinatura pré-selecionada e ao destaque desproporcional embasa a explicitação de escolhas desmarcadas e a preservação de alvos equivalentes." }],
     efeito: "Ajudar a localizar o que falta sem tratar o estado inicial como uma falha.",
     passos: "Abra o produto e observe o grupo do pão. Marque Brioche e Ao ponto para habilitar a inclusão. A inclusão incompleta é bloqueada nas duas versões.",
     codigo: [{ revisao: "ff48122", arquivo: "src/components/menu/product-customizer.tsx" }, { revisao: "a7d74d6", arquivo: "src/components/menu/product-customizer.tsx" }],
@@ -95,8 +114,12 @@ export const comparacoes: Comparacao[] = [
     }],
     mudanca: "O total já mudava após cada escolha. O resumo passou a separar base por unidade, acréscimos por unidade, quantidade e total.",
     motivo: "Só o valor final dificultava reconstruir a diferença entre a base e o preço configurado.",
-    principios: "Efeito Ancoragem (B01), ao contextualizar o preço inicial. Viés da Contabilidade Mental (B09), ao tornar custo unitário e soma explícitos. Viés de Saliência (B15), ao manter o total e a ação visíveis juntos.",
-    referencias: [{ caso: "amazon", adaptacao: "A discussão da referência de preço unitário orientou a exposição de parcelas reais com o total sempre visível (A02)." }],
+    cartas: [
+      { id: "B01", aplicacao: "O preço base ganhou contexto com os acréscimos e o total calculado." },
+      { id: "B09", aplicacao: "O detalhamento mostra como os valores por unidade e a quantidade compõem o total." },
+      { id: "B15", aplicacao: "O total e a ação de incluir o item permanecem visíveis no mesmo resumo." },
+    ],
+    referencias: [{ caso: "amazon", insights: ["A02"], adaptacao: "A discussão da referência de preço unitário orientou a exposição de parcelas reais com o total sempre visível." }],
     efeito: "Ajudar a explicar de onde vem a diferença de valor depois de adicionar queijo e aumentar a quantidade.",
     codigo: [{ revisao: "ff48122", arquivo: "src/components/menu/product-customizer.tsx" }],
   },
@@ -112,8 +135,14 @@ export const comparacoes: Comparacao[] = [
     ],
     mudanca: "Carrinho e detalhes passaram a explicitar a taxa de retirada de valor zero. Na edição, um aviso explica a restauração da configuração anterior. Editar, remover e desfazer já existiam na baseline.",
     motivo: "A composição do preço e a continuidade das escolhas precisavam ser legíveis em telas diferentes.",
-    principios: "Viés da Contabilidade Mental (B09) e Viés de Enquadramento (B12) sustentam a apresentação dos custos. A relação entre edição privada e Efeito Holofote (B05) é indireta. Mera Exposição (B13) e Viés do Presente (B16) foram registrados como hipóteses de continuidade para consistência e feedback imediato.",
-    referencias: [{ caso: "amazon", adaptacao: "Spark Effect (A09) foi registrado como analogia para a facilidade de corrigir uma ação solicitada. O aviso novo explica o que já era reversível." }],
+    cartas: [
+      { id: "B09", aplicacao: "Subtotal, taxa de retirada e total aparecem juntos para facilitar a conferência." },
+      { id: "B12", aplicacao: "O preço e a condição do pedido são apresentados com linguagem factual." },
+      { id: "B05", aplicacao: "A edição privada e reversível já existia. A relação com o viés é indireta." },
+      { id: "B13", aplicacao: "Rótulos consistentes mantêm a familiaridade com as ações entre etapas." },
+      { id: "B16", aplicacao: "O feedback imediato já existia na Versão 0 e continua informando o resultado da ação." },
+    ],
+    referencias: [{ caso: "amazon", insights: ["A09"], adaptacao: "A redução de esforço aparece na edição e no desfazer, disponíveis desde a Versão 0. O aviso posterior explica por que as escolhas anteriores reaparecem." }],
     efeito: "Permitir conferir os valores e retomar a edição com clareza sobre as escolhas anteriores.",
     passos: "Abra Editar para verificar as escolhas restauradas. No carrinho, use Remover e depois Desfazer para restaurar o item nas duas versões.",
     codigo: [{ revisao: "ff48122", arquivo: "src/components/cart/cart-view.tsx" }, { revisao: "ff48122", arquivo: "src/components/orders/order-details.tsx" }],
@@ -130,10 +159,14 @@ export const comparacoes: Comparacao[] = [
     ],
     mudanca: "O refinamento anterior explicitou taxa, total e pedido único. Na Unidade 3, o checkout passou a listar as escolhas por grupo e informar que a confirmação simula um pedido sem cobrança.",
     motivo: "Na revisão final, quem quisesse conferir pão, ponto ou adicionais precisava voltar ao carrinho. A hierarquia aproxima a configuração do valor e a informação sobre a simulação da ação final.",
-    principios: "Efeito de Blocamento (U3-V01) reúne escolhas relacionadas. Efeito de Usabilidade Estética (U3-V03) orienta a hierarquia entre item, escolhas e preço. Viés de Enquadramento (B12) orienta a redação factual.",
+    cartas: [
+      { id: "U3-V01", aplicacao: "As escolhas são agrupadas por item para facilitar a conferência sem voltar ao carrinho." },
+      { id: "U3-V03", aplicacao: "A hierarquia aproxima cada item de suas escolhas e de seu preço." },
+      { id: "B12", aplicacao: "A redação explica em termos factuais o que será simulado." },
+    ],
     referencias: [
-      { caso: "amazon", adaptacao: "A crítica a defaults, promessas antecipadas e consequências de recorrência orientou explicitar o pedido único e a retirada (A01, A03, A07). O pagamento já começava desmarcado." },
-      { caso: "blinkist", adaptacao: "Transparência do slide 27 (U3-G12), adaptada para revelar as condições da simulação e permitir revisar os itens antes do envio." },
+      { caso: "amazon", insights: ["A01", "A03", "A07"], adaptacao: "A crítica a defaults, promessas antecipadas e consequências de recorrência orientou explicitar o pedido único e a retirada. O pagamento já começava desmarcado." },
+      { caso: "blinkist", insights: ["U3-G12"], adaptacao: "A transparência discutida no slide 27 orientou o aviso sobre a simulação e a revisão das escolhas antes de confirmar." },
     ],
     efeito: "Possibilitar a conferência das escolhas sem sair do checkout e esclarecer o que acontecerá ao confirmar.",
     codigo: [{ revisao: "ff48122", arquivo: "src/components/checkout/checkout-form.tsx" }, { revisao: "a7d74d6", arquivo: "src/components/checkout/checkout-form.tsx" }],
@@ -150,10 +183,12 @@ export const comparacoes: Comparacao[] = [
     ],
     mudanca: "A confirmação passou a dizer “Pedido simulado” e a explicar que os detalhes trazem itens, escolhas e forma de pagamento simulada.",
     motivo: "A expressão “pedido confirmado” deixava margem para entender a ação como compra real. O rótulo “Ver detalhes” também dizia pouco sobre o destino.",
-    principios: "Viés da Fala Fácil (U3-V07). A linguagem familiar descreve o registro e a ausência de pagamento.",
+    cartas: [
+      { id: "U3-V07", aplicacao: "A confirmação usa palavras familiares para explicar o que foi registrado e o que aparece nos detalhes." },
+    ],
     referencias: [
-      { caso: "linkedin", adaptacao: "Benefício concreto do slide 8 (U3-G03). O texto informa o que a pessoa encontrará ao abrir os detalhes." },
-      { caso: "blinkist", adaptacao: "Terminologia antes de demonstrar valor, slides 25–26 (U3-G17). A confirmação descreve uma função já disponível com termos familiares." },
+      { caso: "linkedin", insights: ["U3-G03"], adaptacao: "O slide 8 destaca o valor de explicar um benefício concreto. O texto informa o que a pessoa encontrará ao abrir os detalhes." },
+      { caso: "blinkist", insights: ["U3-G17"], adaptacao: "Os slides 25–26 mostram como termos pouco familiares dificultam a compreensão. A confirmação descreve uma função já disponível com termos familiares." },
     ],
     efeito: "Ajudar a entender que a tarefa foi concluída localmente e antecipar o conteúdo do próximo passo.",
     codigo: [{ revisao: "a7d74d6", arquivo: "src/components/orders/order-confirmation.tsx" }],
